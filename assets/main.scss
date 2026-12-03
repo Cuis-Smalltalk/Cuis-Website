@@ -1099,7 +1099,23 @@ kbd {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1em;
+    gap: 0.5em;
+
+    > a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .package-meta {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5em;
+    white-space: nowrap;
+    font: 700 #{$small-font-size}/1.2 "IBM Plex Sans", sans-serif;
+    letter-spacing: normal;
 
     > .icon {
       margin: 0;
@@ -1110,12 +1126,16 @@ kbd {
     margin: 0 0 0.75em;
   }
 
-  li > .activity {
-    margin: 0.5em 0;
+  li > .description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 
-  li > .pushed {
-    margin: 0 0 1em;
+  li > .activity {
+    margin: auto 0 0.25em;
   }
 
   @include media-query($on-laptop) {
@@ -1174,9 +1194,13 @@ kbd {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25em 1em;
-  margin: auto 0 0.25em;
+  margin: 0 0 1em;
   font-size: $small-font-size;
   color: $grey;
+
+  .pushed {
+    margin: 0 0 0 auto;
+  }
 }
 
 .stars {
@@ -1185,11 +1209,19 @@ kbd {
   white-space: nowrap;
 }
 
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
 .bars {
   display: flex;
+  flex: none;
   align-items: flex-end;
   gap: 2px;
-  height: 18px;
+  width: 72px;
+  height: 12px;
 
   > span {
     flex: 1;
@@ -1220,13 +1252,12 @@ kbd {
 }
 
 .commits {
-  margin: 0.25em 0 0;
+  margin: 0;
   font-size: 13px;
   color: $grey;
 }
 
 .more-sources {
-  margin: 0 0 0 auto;
   border: 0;
   padding: 0;
   background: none;

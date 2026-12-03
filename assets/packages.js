@@ -3,7 +3,7 @@ import MiniSearch from 'https://cdnjs.cloudflare.com/ajax/libs/minisearch/7.2.0/
 const list = document.querySelector('#package-list .list');
 const query = document.querySelector('#package-list .search');
 const cards = [...list.children];
-list.querySelectorAll('time').forEach(time => time.textContent = new Date(time.dateTime).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23' }));
+list.querySelectorAll('time').forEach(time => time.textContent = new Date(time.dateTime).toLocaleDateString(undefined, { dateStyle: 'medium' }));
 const name = card => card.querySelector('.name a').textContent;
 const number = (card, selector, key) => Number(card.querySelector(selector).dataset[key]);
 const orders = new Map([

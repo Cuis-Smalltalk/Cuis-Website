@@ -30,17 +30,16 @@ To learn more about how to register your package here, see [Registering a packag
     {% for package in site.data.packages %}
     <li{% if package.featured %} class="world" data-featured{% endif %}{% if package.official %} data-official{% endif %}>
       {% assign source = package.sources.first %}
-      <h4 class="name"><a href="{{ source.url }}">{{ package.name }}</a>{% if package.official %}<svg class="icon" role="img" aria-label="Official"><title>Official</title><use href="{{ "/assets/icons.svg#badge-check" | relative_url | cache_bust }}"></use></svg>{% endif %}</h4>
-      {% if source.description %}<p class="description">{{ source.description }}</p>{% else %}<p class="no-description">No description provided</p>{% endif %}
       {% assign more = package.sources.size | minus: 1 %}
       {% assign dialog = "sources-" | append: forloop.index %}
+      <h4 class="name"><a href="{{ source.url }}" title="{{ package.name }}">{{ package.name }}</a><span class="package-meta"><span class="stars" data-stars="{{ package.stars }}"><svg class="icon" role="img" aria-label="Stars"><title>Stars</title><use href="{{ "/assets/icons.svg#star" | relative_url | cache_bust }}"></use></svg>{{ package.stars }}</span>{% if package.official %}<svg class="icon" role="img" aria-label="Official"><title>Official</title><use href="{{ "/assets/icons.svg#badge-check" | relative_url | cache_bust }}"></use></svg>{% endif %}</span></h4>
+      {% if source.description %}<p class="description" title="{{ source.description | escape }}">{{ source.description }}</p>{% else %}<p class="no-description">No description provided</p>{% endif %}
+      {% include activity.html commits=package.commits months=package.activity %}
       <div class="package-footer">
         <b><a class="owner" href="https://github.com/{{ source.owner }}">@{{ source.owner }}</a></b>
-        <span class="stars" data-stars="{{ package.stars }}"><svg class="icon" role="img" aria-label="Stars"><title>Stars</title><use href="{{ "/assets/icons.svg#star" | relative_url | cache_bust }}"></use></svg>{{ package.stars }}</span>
         {% if more > 0 %}<button class="more-sources" commandfor="{{ dialog }}" command="show-modal">{{ more }} more</button>{% endif %}
+        <p class="pushed"><svg class="icon" role="img" aria-label="Last updated"><title>Last updated</title><use href="{{ "/assets/icons.svg#history" | relative_url | cache_bust }}"></use></svg><time datetime="{{ package.pushed_at }}">{{ package.pushed_at | date: site.date_format }}</time></p>
       </div>
-      {% include activity.html commits=package.commits months=package.activity %}
-      <p class="pushed"><svg class="icon"><use href="{{ "/assets/icons.svg#calendar" | relative_url | cache_bust }}"></use></svg>Last updated <time datetime="{{ package.pushed_at }}">{{ package.pushed_at | date: site.date_format }}</time></p>
       {% if more > 0 %}
       <dialog id="{{ dialog }}" class="sources" closedby="any" aria-labelledby="{{ dialog }}-title">
         <h4 id="{{ dialog }}-title" tabindex="-1" autofocus>{{ package.name }}<button commandfor="{{ dialog }}" command="close" aria-label="Close"><svg class="icon"><use href="{{ "/assets/icons.svg#x" | relative_url | cache_bust }}"></use></svg></button></h4>
@@ -49,7 +48,7 @@ To learn more about how to register your package here, see [Registering a packag
           <div class="repository"><b><a class="owner" href="https://github.com/{{ source.owner }}">@{{ source.owner }}</a>{% if source.official %}<svg class="icon official" role="img" aria-label="Official"><title>Official</title><use href="{{ "/assets/icons.svg#badge-check" | relative_url | cache_bust }}"></use></svg>{% endif %}</b><span class="stars"><svg class="icon" role="img" aria-label="Stars"><title>Stars</title><use href="{{ "/assets/icons.svg#star" | relative_url | cache_bust }}"></use></svg>{{ source.stars }}</span><a href="{{ source.url }}">repo</a></div>
           {% if source.description %}<p class="description">{{ source.description }}</p>{% else %}<p class="no-description">No description provided</p>{% endif %}
           {% include activity.html commits=source.commits months=source.activity %}
-          <p class="pushed"><svg class="icon"><use href="{{ "/assets/icons.svg#calendar" | relative_url | cache_bust }}"></use></svg>Last updated <time datetime="{{ source.pushed_at }}">{{ source.pushed_at | date: site.date_format }}</time></p>
+          <p class="pushed"><svg class="icon" role="img" aria-label="Last updated"><title>Last updated</title><use href="{{ "/assets/icons.svg#history" | relative_url | cache_bust }}"></use></svg><time datetime="{{ source.pushed_at }}">{{ source.pushed_at | date: site.date_format }}</time></p>
         </div>
         {% endfor %}
       </dialog>
