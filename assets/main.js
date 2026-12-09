@@ -34,13 +34,13 @@ document.querySelectorAll('time.local').forEach(time => {
 document.querySelectorAll('time.meeting').forEach(time => {
   const [hours, minutes] = time.dateTime.split(':');
   const now = new Date();
-  const firstWednesday = month => {
+  const secondMonday = month => {
     const date = new Date(Date.UTC(now.getUTCFullYear(), month, 1, hours, minutes));
-    date.setUTCDate(1 + (3 - date.getUTCDay() + 7) % 7);
+    date.setUTCDate(8 + (1 - date.getUTCDay() + 7) % 7);
     return date;
   };
-  let next = firstWednesday(now.getUTCMonth());
-  if (next < now) next = firstWednesday(now.getUTCMonth() + 1);
+  let next = secondMonday(now.getUTCMonth());
+  if (next < now) next = secondMonday(now.getUTCMonth() + 1);
 
   time.dateTime = next.toISOString();
   time.textContent = localTime(next);

@@ -43,7 +43,7 @@ See who has been contributing to Cuis in the last months on the [Contributors]({
 
 ## Monthly meetings
 
-Once a month we get together to show progress on Cuis, discuss ideas, share experiences and learn from each other. Everyone is welcome! Just drop by [meeting.cuis.st](https://meeting.cuis.st) on the **first Wednesday of the month at <time class="meeting" datetime="16:00">16:00 GMT</time>**. And if you missed one, no problem: you can watch them all below.
+Once a month we get together to show progress on Cuis, discuss ideas, share experiences and learn from each other. Everyone is welcome! Just drop by [meeting.cuis.st](https://meeting.cuis.st) on the **second Monday of the month at <time class="meeting" datetime="16:00">16:00 GMT</time>**. And if you missed one, no problem: you can watch them all below.
 
 ## Past meetings
 
