@@ -13,6 +13,10 @@ plugins:
 
 date_format: "%Y-%m-%d"
 
+# Monthly meetings: second Monday of the month, at this GMT time
+meeting_time: "16:00"
+meeting_minutes: 60
+
 kramdown:
   toc_levels: [2]
 

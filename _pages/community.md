@@ -13,7 +13,7 @@ Cuis has an active community of developers and users. Our main meeting point is 
 
 ## Monthly meetings
 
-Once a month we get together to show progress on Cuis, discuss ideas, share experiences and learn from each other. Everyone is welcome! Just drop by [meeting.cuis.st](https://meeting.cuis.st) on the **second Monday of the month at <time class="meeting" datetime="16:00">16:00 GMT</time>**. And if you missed one, no problem: you can watch them all below.
+Once a month we get together to show progress on Cuis, discuss ideas, share experiences and learn from each other. Everyone is welcome! Just drop by [meeting.cuis.st](https://meeting.cuis.st) on the **second Monday of the month at <time class="meeting" datetime="{{ site.meeting_time }}">{{ site.meeting_time }} GMT</time>**. And if you missed one, no problem: you can watch them all below.
 
 ## Share your ideas
 

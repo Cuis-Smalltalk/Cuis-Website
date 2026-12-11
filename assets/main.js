@@ -31,16 +31,24 @@ document.querySelectorAll('time.local').forEach(time => {
   time.textContent = localTime(new Date(time.dateTime), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 });
 
-document.querySelectorAll('time.meeting').forEach(time => {
-  const [hours, minutes] = time.dateTime.split(':');
+const meetingStart = (now, month, time) => {
+  const [hours, minutes] = time.split(':');
+  const date = new Date(Date.UTC(now.getUTCFullYear(), month, 1, hours, minutes));
+  date.setUTCDate(8 + (1 - date.getUTCDay() + 7) % 7);
+  return date;
+};
+
+document.querySelectorAll('.meeting-banner').forEach(banner => {
   const now = new Date();
-  const secondMonday = month => {
-    const date = new Date(Date.UTC(now.getUTCFullYear(), month, 1, hours, minutes));
-    date.setUTCDate(8 + (1 - date.getUTCDay() + 7) % 7);
-    return date;
-  };
-  let next = secondMonday(now.getUTCMonth());
-  if (next < now) next = secondMonday(now.getUTCMonth() + 1);
+  const start = meetingStart(now, now.getUTCMonth(), banner.dataset.start);
+  const end = new Date(start.getTime() + banner.dataset.minutes * 60 * 1000);
+  banner.hidden = now < start || now >= end;
+});
+
+document.querySelectorAll('time.meeting').forEach(time => {
+  const now = new Date();
+  let next = meetingStart(now, now.getUTCMonth(), time.dateTime);
+  if (next < now) next = meetingStart(now, now.getUTCMonth() + 1, time.dateTime);
 
   time.dateTime = next.toISOString();
   time.textContent = localTime(next);

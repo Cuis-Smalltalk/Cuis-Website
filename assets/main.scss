@@ -168,6 +168,15 @@ a {
   scroll-margin-top: 80px;
 }
 
+// The meeting banner makes the sticky header taller: one line, or two on a phone
+:root:has(.meeting-banner:not([hidden])) [id] {
+  scroll-margin-top: 130px;
+
+  @include media-query($on-palm) {
+    scroll-margin-top: 160px;
+  }
+}
+
 .footnotes li:target {
   border-radius: 4px;
   background-color: color-mix(in srgb, var(--window) 35%, transparent);
@@ -298,11 +307,43 @@ h2, h3 {
   background-color: var(--window, $paper);
   color: $on-window;
 
-  .wrapper {
+  > .wrapper {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
+}
+
+.meeting-banner {
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  font-weight: 700;
+
+  // The link reads as a button, in the inverted colors of the header
+  a {
+    display: inline-block;
+    margin-left: 0.25em;
+    padding: 2px 12px;
+    border-radius: 6px;
+    background-color: $on-window;
+    color: var(--window);
+    text-decoration: none;
+    animation: nudge 3s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+// A short shake every few seconds, then still
+@keyframes nudge {
+  0%, 80%, 100% { transform: rotate(0); }
+  84% { transform: rotate(-4deg); }
+  88% { transform: rotate(4deg); }
+  92% { transform: rotate(-3deg); }
+  96% { transform: rotate(2deg); }
 }
 
 .site-title {
