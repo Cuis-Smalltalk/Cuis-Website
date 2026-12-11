@@ -11,9 +11,9 @@ description: "Mailing list, monthly meetings and how to contribute."
 
 Cuis has an active community of developers and users. Our main meeting point is the [mailing list](https://lists.cuis.st/mailman/listinfo/cuis-dev). You are welcome in our community! If you use Cuis or are curious about our work, subscribe to the mailing list to ask questions and tell us about your own projects and ideas. Please take a look at [Getting help with Cuis]({{ "/documentation/how-to-guides/getting-help" | relative_url }}).
 
-You can browse the [archives](https://lists.cuis.st/mailman/archives/cuis-dev/) for a glimpse of previous discussions. Before April 2019, we used cuis-dev@cuis-smalltalk.org: [zip with messages](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev/blob/master/Documentation/MailList/cuis-dev_cuis-smalltalk.org.txt.zip). Before April 2016, we used cuis@jvuletich.org: [archives](http://jvuletich.org/mailman/listinfo/cuis_jvuletich.org).
+## Monthly meetings
 
-Cuis is maintained on its [main GitHub repo](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev). All source code, the issue tracker and documentation are held there. The latest changes to Cuis Smalltalk can be browsed in the [Core updates commits](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev/commits/master/CoreUpdates).
+Once a month we get together to show progress on Cuis, discuss ideas, share experiences and learn from each other. Everyone is welcome! Just drop by [meeting.cuis.st](https://meeting.cuis.st) on the **second Monday of the month at <time class="meeting" datetime="16:00">16:00 GMT</time>**. And if you missed one, no problem: you can watch them all below.
 
 ## Share your ideas
 
@@ -41,9 +41,19 @@ Any contribution must be under the [MIT License](https://github.com/Cuis-Smallta
 See who has been contributing to Cuis in the last months on the [Contributors]({{ "/community/contributors" | relative_url }}) page.
 </div>
 
-## Monthly meetings
+## Archives and source code
 
-Once a month we get together to show progress on Cuis, discuss ideas, share experiences and learn from each other. Everyone is welcome! Just drop by [meeting.cuis.st](https://meeting.cuis.st) on the **second Monday of the month at <time class="meeting" datetime="16:00">16:00 GMT</time>**. And if you missed one, no problem: you can watch them all below.
+<div class="note" markdown="1">
+<svg class="icon"><use href="{{ "/assets/icons.svg#history" | relative_url | cache_bust }}"></use></svg>
+
+You can browse the [archives](https://lists.cuis.st/mailman/archives/cuis-dev/) for a glimpse of previous discussions. Before April 2019, we used cuis-dev@cuis-smalltalk.org: [zip with messages](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev/blob/master/Documentation/MailList/cuis-dev_cuis-smalltalk.org.txt.zip). Before April 2016, we used cuis@jvuletich.org: [archives](http://jvuletich.org/mailman/listinfo/cuis_jvuletich.org).
+</div>
+
+<div class="note" markdown="1">
+<svg class="icon"><use href="{{ "/assets/icons.svg#package" | relative_url | cache_bust }}"></use></svg>
+
+Cuis is maintained on its [main GitHub repo](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev). All source code, the issue tracker and documentation are held there. The latest changes to Cuis Smalltalk can be browsed in the [Core updates commits](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev/commits/master/CoreUpdates).
+</div>
 
 ## Past meetings
 
