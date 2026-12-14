@@ -93,6 +93,6 @@ Want to take your package off the list? Just remove the topic.
 <div class="note" markdown="1">
 <svg class="icon"><use href="{{ "/assets/icons.svg#info" | relative_url | cache_bust }}"></use></svg>
 
-The list is updated every day at around <time class="daily" datetime="06:00">06:00 GMT</time>, and each time the site is updated.
+The list is updated every hour, and each time the site is updated.
 
 </div>

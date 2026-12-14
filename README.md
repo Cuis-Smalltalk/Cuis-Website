@@ -4,7 +4,7 @@ The website of Cuis Smalltalk is published at [cuis.st](https://cuis.st) with Gi
 
 ## Run the site
 
-The `Pages` workflow (`.github/workflows/pages.yml`) builds the site with Jekyll on every push to `master` and once a day, with Ruby 4.0.7 and the gems of `Gemfile.lock`, and GitHub Pages publishes it. To run it on your machine with the same versions, use Docker:
+The `Pages` workflow (`.github/workflows/pages.yml`) builds the site with Jekyll on every push to `master` and every hour, with Ruby 4.0.7 and the gems of `Gemfile.lock`, and GitHub Pages publishes it. To run it on your machine with the same versions, use Docker:
 
 ```
 docker compose up
