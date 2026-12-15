@@ -6,7 +6,6 @@
 require "date"
 require "open3"
 require "stringio"
-require "tmpdir"
 require "yaml"
 
 MONTHS = [3, 6, 12]
@@ -64,18 +63,14 @@ class Authors
   end
 end
 
-# The change sets of Cuis in the order they were applied: the old ones, zipped in PreviousUpdates, and the
-# recent ones, in CoreUpdates.
+# The change sets of Cuis in the order they were applied: the old ones, in a folder of PreviousUpdates for
+# each thousand, and the recent ones, in CoreUpdates.
 class ChangeSets
   class << self
     def in(cuis)
-      sources = Dir.mktmpdir do |previous_updates|
-        Dir.glob("#{cuis}/PreviousUpdates/*.zip").each { |zip| system("unzip", "-q", zip, "-d", previous_updates) }
-        files = Dir.glob("#{previous_updates}/**/*.st") + Dir.glob("#{cuis}/CoreUpdates/*.st")
-        files
-          .sort_by { |file| File.basename(file).to_i }
-          .map { |file| File.binread(file).force_encoding("UTF-8").scrub }
-      end
+      sources = Dir.glob(["#{cuis}/PreviousUpdates/*/*.st", "#{cuis}/CoreUpdates/*.st"])
+        .sort_by { |file| File.basename(file).to_i }
+        .map { |file| File.binread(file).force_encoding("UTF-8").scrub }
       new(sources)
     end
   end
