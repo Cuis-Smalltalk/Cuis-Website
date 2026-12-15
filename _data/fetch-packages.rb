@@ -2,6 +2,7 @@
 # name and curated by packages-config.yml.
 # Run it from the repository root. GITHUB_TOKEN, when set, raises the GitHub API rate limit.
 
+require "date"
 require "json"
 require "net/http"
 require "time"
@@ -13,10 +14,11 @@ PAGE_SIZE = 100
 # GitHub search returns an error past its first 1000 results.
 MAX_RESULTS = 1000
 CONFIG = YAML.load_file("_data/packages-config.yml")
-# Activity is the commits of the default branch in the last 12 months, counted per month.
+# Activity is the commits of the default branch in the last 12 calendar months, the current one included,
+# counted per month.
 MONTHS = 12
-MONTH = 365.0 / MONTHS * 24 * 60 * 60
 NOW = Time.now.utc
+FIRST_MONTH = Date.new(NOW.year, NOW.month) << (MONTHS - 1)
 HEADERS = ENV["GITHUB_TOKEN"] ? { "Authorization" => "Bearer #{ENV["GITHUB_TOKEN"]}" } : {}
 
 def get(url)
@@ -37,11 +39,11 @@ class Repository
   # Commits per month, the oldest month first.
   def activity
     @activity ||= commit_dates.each_with_object(Array.new(MONTHS, 0)) do |date, months|
-      months[MONTHS - 1 - ((NOW - date) / MONTH).floor.clamp(0, MONTHS - 1)] += 1
+      months[((date.year - FIRST_MONTH.year) * 12 + date.month - FIRST_MONTH.month).clamp(0, MONTHS - 1)] += 1
     end
   end
 
-  def commit_dates(url = "#{@data["url"]}/commits?" + URI.encode_www_form(since: (NOW - MONTHS * MONTH).iso8601, per_page: 100))
+  def commit_dates(url = "#{@data["url"]}/commits?" + URI.encode_www_form(since: "#{FIRST_MONTH}T00:00:00Z", per_page: 100))
     response, commits = get(url)
     # GitHub answers 409 for a repository without commits.
     return [] if response.code == "409"
