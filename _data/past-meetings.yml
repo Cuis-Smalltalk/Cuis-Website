@@ -178,3 +178,8 @@
   chair: Hernán Wilkinson
   date: 2026-11
   video: https://youtu.be/Tnx8j_IlO9Q
+- title: Smalltalk Libraries, Stream Deck and Dybo
+  description: Ken Dickey shows Cuis drawing straight to the frame buffer on a Raspberry Pi 5. Juan Vuletich presents Smalltalk Libraries. Cristián Pérez shows what's new in <a href="https://github.com/wenoa/cuis-streamdeck">Cuis for Stream Deck</a>, and Hilaire Fernandes shows stuff from <a href="https://github.com/Dynamic-Book/DyboApp">Dybo</a>.
+  chair: Ken Dickey, Juan Vuletich, Cristián Pérez & Hilaire Fernandes
+  date: 2026-12
+  video: https://youtu.be/3KIttgSTS9Q
