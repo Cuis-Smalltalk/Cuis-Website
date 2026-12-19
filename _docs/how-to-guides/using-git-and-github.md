@@ -42,3 +42,31 @@ To set the language yourself, add a `.gitattributes` file at the root of your re
 ```text
 *.st linguist-language=Smalltalk
 ```
+
+## Running your tests on GitHub Actions
+
+[setup-cuis](https://github.com/Cuis-Smalltalk/setup-cuis) is a GitHub Action that installs Cuis and adds the `cuis` command, which runs a script without opening a window. Its exit code is the one the script passes to `Smalltalk quitPrimitive:`, so the step fails when your tests fail.
+
+To run your tests on every push and pull request, add a workflow such as `.github/workflows/tests.yml` to your repository:
+
+```yaml
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Cuis-Smalltalk/setup-cuis@v1
+      - name: Run tests
+        run: cuis -s RunTests.st
+```
+
+The action goes after `actions/checkout`, because checkout cleans the workspace where Cuis is installed.
+
+`RunTests.st` is a script in your repository that loads your package, runs its tests and quits with 0 when they pass and 1 when they don't. The [setup-cuis README](https://github.com/Cuis-Smalltalk/setup-cuis#the-cuis-command) has an example of that script, and explains how to choose the version of Cuis with the `ref` input.
+
+If the script ends without calling `Smalltalk quitPrimitive:`, the VM keeps running until the job reaches its `timeout-minutes`.
