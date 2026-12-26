@@ -35,10 +35,11 @@ Cuis encourages, but doesn't enforce, [Semantic Versioning](https://semver.org):
 
 The package file states its version, and the range of versions it accepts for each requirement:
 
-```text
+```smalltalk
 !provides: 'WebClient' '1.39.0'!
 !requires: 'Network-Kernel' '1.2.0' '1.*.*'!
 ```
+{: data-file="WebClient.pck.st"}
 
 WebClient is at 1.39.0, and accepts any Network-Kernel from 1.2.0 to the last 1.x.x. A `*` means any number.
 

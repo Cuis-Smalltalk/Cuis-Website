@@ -238,6 +238,161 @@ pre {
 
 @include meta.load-css("syntax");
 
+$terminal: "div.language-console";
+$tree: "div.language-tree";
+$editor: "div.highlighter-rouge:not(.language-console, .language-tree)";
+
+div.highlighter-rouge {
+  margin: 1.25em 0;
+
+  &::before {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  pre {
+    display: flex;
+    margin: 0;
+    border-radius: 0;
+    padding: 0;
+    background: none;
+    overflow: hidden;
+  }
+
+  code {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    overflow-x: auto;
+  }
+}
+
+#{$terminal} {
+  @include frame($ink, 2px);
+  background-color: $ink;
+  color: #f4efe4;
+  color-scheme: dark;
+
+  &::before {
+    content: "Terminal";
+    display: block;
+    border-radius: 8px 8px 0 0;
+    padding: 6px 70px;
+    background:
+      radial-gradient(circle at 18px, #b34747 5px, transparent 5.5px),
+      radial-gradient(circle at 36px, #b8b831 5px, transparent 5.5px),
+      radial-gradient(circle at 54px, #7fb366 5px, transparent 5.5px),
+      #3a3a3e;
+    text-align: center;
+  }
+
+  .k,
+  .nb,
+  .nv,
+  .o,
+  .s {
+    color: inherit;
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .gp {
+    color: #b8b831;
+    font-weight: 700;
+  }
+
+  // The prompt is left out when copying the commands
+  .gp,
+  .gp + .w {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .c,
+  .go {
+    color: #a9a397;
+  }
+}
+
+#{$tree} {
+  @include frame($border: 2px);
+  background-color: #fff;
+
+  &::before {
+    content: "Files";
+    display: block;
+    border-radius: 8px 8px 0 0;
+    padding: 6px 18px;
+    background-color: color-mix(in srgb, var(--window) 45%, #fff);
+  }
+
+  // The height of the characters of the font, so the lines between folders are continuous
+  pre {
+    line-height: 1.3;
+  }
+
+  .p {
+    color: $grey;
+  }
+
+  .nn {
+    font-weight: 700;
+  }
+
+  .icon {
+    color: $grey;
+  }
+}
+
+#{$editor} {
+  @include frame($border: 2px);
+  padding-top: 6px;
+  background-color: color-mix(in srgb, var(--window) 45%, #fff);
+
+  &::before {
+    content: var(--tab, "Code");
+    display: block;
+    width: fit-content;
+    max-width: calc(100% - 48px);
+    box-sizing: border-box;
+    margin-left: 10px;
+    border-radius: 6px 6px 0 0;
+    padding: 5px 14px;
+    background-color: #fff;
+    overflow-wrap: anywhere;
+  }
+
+  .highlight {
+    background-color: #fff;
+  }
+
+  pre::before {
+    content: attr(data-line-numbers);
+    // Browsers that support the empty alternative text don't read the numbers aloud
+    content: attr(data-line-numbers) / "";
+    flex: none;
+    min-width: 2ch;
+    border-right: 1px solid $line;
+    padding: 14px 10px;
+    color: $grey;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.875em;
+    text-align: right;
+    white-space: pre;
+  }
+}
+
+@each $language, $name in (smalltalk: "Smalltalk", c: "C", yaml: "YAML", text: "Text") {
+  .language-#{$language} {
+    --tab: "#{$name}";
+  }
+}
+
+[data-file] {
+  --tab: attr(data-file);
+}
+
 h2, h3 {
   > code {
     padding: 0;

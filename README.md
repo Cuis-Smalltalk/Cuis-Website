@@ -65,6 +65,34 @@ Say you wrote a guide on loading fonts in Cuis.
      ```
      ````
 
+     To show the name of the file it belongs to, add it right below:
+
+     ````markdown
+     ```text
+     *.st linguist-language=Smalltalk
+     ```
+     {: data-file=".gitattributes"}
+     ````
+
+   * Terminal commands go in a `console` block. To show their output too, write a `$` before each command:
+
+     ````markdown
+     ```console
+     $ git --version
+     git version 2.52.0
+     ```
+     ````
+
+   * Folders and files go in a `tree` block. The names of the folders end with `/`:
+
+     ````markdown
+     ```tree
+     MyProject/
+     ├── Cuis-Smalltalk-Dev/
+     └── MyPackage.pck.st
+     ```
+     ````
+
    * Buttons and menu items go in `<kbd>`, so they are shown as buttons:
 
      ```markdown

@@ -17,13 +17,13 @@ This may be helpful to obtain a VM for a platform which is supported, but not pa
 
 The process is basically:
 
-```sh
+```console
 git clone --depth 1 https://github.com/OpenSmalltalk/opensmalltalk-vm
-cd opensmalltalk-vm/building/linux64ARMv8  [ pick os+cpu ]
-  [ read HowToBuild to get required libraries ]
-cd squeak.cog.spur/build    [or squeak.stack.spur/build ]
+cd opensmalltalk-vm/building/linux64ARMv8  # pick os+cpu
+# read HowToBuild to get required libraries
+cd squeak.cog.spur/build    # or squeak.stack.spur/build
 ./mvm
-[ Answer `y` to "clean?" ]
+# Answer `y` to "clean?"
 ```
 
 - `stack`: bytecode interpreter.

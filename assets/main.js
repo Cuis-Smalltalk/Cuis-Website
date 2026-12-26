@@ -18,6 +18,17 @@ document.querySelectorAll('code.copy').forEach(code => {
   wrapper.append(code, button);
 });
 
+document.querySelectorAll('pre').forEach(pre => {
+  pre.dataset.lineNumbers = pre.textContent
+    .trimEnd()
+    .split('\n')
+    .map((_, index) => index + 1)
+    .join('\n');
+});
+
+document.querySelectorAll('.language-tree .nn').forEach(folder => folder.insertAdjacentHTML('afterbegin', icon('folder')));
+document.querySelectorAll('.language-tree .ni').forEach(file => file.insertAdjacentHTML('afterbegin', icon('file')));
+
 document.querySelectorAll('.page-content a[href^="http"]').forEach(link => {
   if (link.hostname === 'cuis.st') return;
   link.target = '_blank';

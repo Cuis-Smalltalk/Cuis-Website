@@ -42,6 +42,7 @@ To set the language yourself, add a `.gitattributes` file at the root of your re
 ```text
 *.st linguist-language=Smalltalk
 ```
+{: data-file=".gitattributes"}
 
 ## Running your tests on GitHub Actions
 
@@ -64,6 +65,7 @@ jobs:
       - name: Run tests
         run: cuis -s RunTests.st
 ```
+{: data-file=".github/workflows/tests.yml"}
 
 The action goes after `actions/checkout`, because checkout cleans the workspace where Cuis is installed.
 

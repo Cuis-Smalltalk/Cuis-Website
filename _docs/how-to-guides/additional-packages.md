@@ -38,13 +38,13 @@ Feature require: 'JSON'.
 
 A package from another repo needs to be on your computer first. From the folder that contains your Cuis folder, clone its repo, or download it as a ZIP and unzip it there:
 
-```sh
+```console
 git clone https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Regex
 ```
 
 Both folders end up side by side:
 
-```text
+```tree
 MyProject/
 ├── Cuis-Smalltalk-Dev/
 └── Cuis-Smalltalk-Regex/
