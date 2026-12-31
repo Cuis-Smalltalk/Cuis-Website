@@ -269,6 +269,7 @@ div.highlighter-rouge {
 }
 
 #{$terminal} {
+  position: relative;
   @include frame($ink, 2px);
   background-color: $ink;
   color: #f4efe4;
@@ -312,6 +313,23 @@ div.highlighter-rouge {
   .c,
   .go {
     color: #a9a397;
+  }
+
+  .copy {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 0;
+    padding: 0 14px;
+    background: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 32px;
+    cursor: pointer;
+  }
+
+  .copy .icon {
+    margin: 0;
   }
 }
 
@@ -400,41 +418,6 @@ h2, h3 {
     font-size: 1em;
     font-weight: 700;
     letter-spacing: 0;
-  }
-}
-
-.copyable {
-  border-radius: 4px;
-  padding: 0.25em 0;
-  background-color: color-mix(in srgb, $ink 7%, transparent);
-  font-size: 0.875em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-
-  > code {
-    padding-right: 0.6em;
-    background: none;
-    font-size: 1em;
-  }
-
-  button {
-    border: 0;
-    border-left: 1px solid color-mix(in srgb, $ink 15%, transparent);
-    padding: 0 0.6em;
-    background: none;
-    color: $grey;
-    font-size: 1.15em;
-    line-height: 1;
-    vertical-align: -0.1em;
-    cursor: pointer;
-
-    &:hover {
-      color: $ink;
-    }
-  }
-
-  .icon {
-    margin: 0;
   }
 }
 
@@ -747,23 +730,11 @@ h2, h3 {
   color: $grey;
 }
 
-.kickstart {
-  @include panel;
-
-  ol {
-    margin: 0;
-  }
-
-  li > span {
-    display: block;
-  }
-}
-
 .choices {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 10px;
-  margin-bottom: 16px;
+  margin: $spacing-unit 0;
 }
 
 .choice-group {
@@ -788,7 +759,7 @@ h2, h3 {
     font-weight: 700;
     cursor: pointer;
 
-    + button {
+    &:not([hidden]) ~ button {
       border-left: 1px solid $ink;
     }
 

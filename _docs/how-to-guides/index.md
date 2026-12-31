@@ -8,6 +8,7 @@ entries:
   - doc: code-recovery
   - doc: additional-packages
   - doc: open-smalltalk-vm
+  - doc: uninstall-cuis
   - doc: getting-help
 
   - title: "The Cuis CookBook Wiki"

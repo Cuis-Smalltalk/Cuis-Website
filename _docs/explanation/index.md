@@ -11,6 +11,7 @@ entries:
     url: /overview
     description: "What Cuis is, the philosophy behind it, and the origin of its name."
 
+  - doc: why-the-rolling-release
   - doc: why-smalltalk-80
   - doc: making-dynabooks-real
   - doc: history

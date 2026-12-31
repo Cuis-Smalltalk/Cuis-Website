@@ -47,9 +47,13 @@ Your/Path/To/Project/
 
 This is the base folder for your project using Cuis. It is used to search for code packages when you do `Feature require: 'StuffMeNeeds'`. It is the parent directory of `#cuisBaseDirectory`.
 
+With [cuisenv](https://github.com/Cuis-Smalltalk/cuisenv), `Feature require:` finds the packages in any folder of your project.
+
 ### `DirectoryEntry userBaseDirectory`
 
 This is an auto-generated folder. It is used to store user files, like fileOuts, logs, preferences and newly created packages. It is a sibling folder of `#cuisBaseDirectory`, and it is named like it but including the suffix `-UserFiles`.
+
+With cuisenv it is your project folder.
 
 To provide flexibility to developers, this directory can be set using command line options:
 

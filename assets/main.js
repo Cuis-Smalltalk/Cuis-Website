@@ -3,19 +3,28 @@
 
 const icon = (name, modifier = '') => `<svg class="icon ${modifier}"><use href="{{ "/assets/icons.svg" | relative_url | cache_bust }}#${name}"></use></svg>`;
 
-document.querySelectorAll('code.copy').forEach(code => {
+// The commands alone, without the prompts, the comments and the output
+const commands = terminal => {
+  const code = terminal.querySelector('code').cloneNode(true);
+  code.querySelectorAll('.gp, .gp + .w, .c, .go').forEach(element => element.remove());
+  return code.textContent
+    .split('\n')
+    .map(line => line.trimEnd())
+    .filter(line => line !== '')
+    .join('\n');
+};
+
+document.querySelectorAll('.language-console').forEach(terminal => {
   const button = document.createElement('button');
+  button.className = 'copy';
   button.title = 'Copy';
   button.innerHTML = icon('copy');
   button.onclick = async () => {
-    await navigator.clipboard.writeText(code.textContent);
+    await navigator.clipboard.writeText(commands(terminal));
     button.innerHTML = icon('check');
     setTimeout(() => button.innerHTML = icon('copy'), 1500);
   };
-  const wrapper = document.createElement('span');
-  wrapper.className = 'copyable';
-  code.replaceWith(wrapper);
-  wrapper.append(code, button);
+  terminal.append(button);
 });
 
 document.querySelectorAll('pre').forEach(pre => {
