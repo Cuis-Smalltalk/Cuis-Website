@@ -29,11 +29,11 @@ Say you wrote a guide on loading fonts in Cuis.
 
 2. **Create `_docs/how-to-guides/loading-fonts.md`.** The address of a page comes from its path: `_docs` becomes `/documentation` and `.md` is dropped. This page is published at `/documentation/how-to-guides/loading-fonts`. Name the file like the other pages, with lowercase words and hyphens.
 
-3. **Start it with its front matter.** It goes between two `---` lines, with the title of the page and a one-sentence description. The description is shown under the title and in the list of its section, so write it to tell the reader what they get from the page:
+3. **Start it with its front matter.** It goes between two `---` lines, with the title of the page and a one-sentence description. The description is shown under the title and in the list of its section, so write it to tell the reader what they get from the page. Start the title of a how-to guide with a verb, without "How to":
 
    ```yaml
    ---
-   title: "Loading fonts in Cuis"
+   title: "Load fonts in Cuis"
    description: "How to install TrueType fonts and use them in the system."
    ---
    ```
@@ -44,7 +44,7 @@ Say you wrote a guide on loading fonts in Cuis.
 
      ```markdown
      ---
-     title: "Loading fonts in Cuis"
+     title: "Load fonts in Cuis"
      description: "How to install TrueType fonts and use them in the system."
      ---
 
@@ -102,7 +102,7 @@ Say you wrote a guide on loading fonts in Cuis.
    * A link to another page uses its address through `relative_url`, so that it also works when the site is published under a path, as in a fork:
 
      ```markdown
-     Please take a look at [Getting help with Cuis]({{ "/documentation/how-to-guides/getting-help" | relative_url }}).
+     Please take a look at [Get help with Cuis]({{ "/documentation/how-to-guides/getting-help" | relative_url }}).
      ```
 
    * A tip goes in this block. For a fact, change `lightbulb` to `info`. For a warning, change it to `triangle-alert`, and `class="note"` to `class="note debugger"`:
@@ -124,7 +124,7 @@ Say you wrote a guide on loading fonts in Cuis.
    title: How-to guides
    description: "Steps to solve specific problems when working with Cuis."
    entries:
-     - doc: managing-your-code
+     - doc: add-cuis-to-an-existing-project
      - doc: loading-fonts
      # the other entries of the list
    ---
@@ -188,7 +188,7 @@ A subsection can have its own subsections, built the same way.
 
 ### Want to list a package?
 
-Follow [Registering a package](https://cuis.st/documentation/how-to-guides/additional-packages#registering-a-package).
+Follow [Register your package](https://cuis.st/documentation/how-to-guides/register-your-package).
 
 ### Want to add a talk?
 

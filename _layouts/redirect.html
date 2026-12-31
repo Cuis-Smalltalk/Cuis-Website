@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+    <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}"></noscript>
+  </head>
+
+  <body>
+    <p>This page moved to <a href="{{ page.redirect_to | relative_url }}">{{ page.redirect_to }}</a>.</p>
+    {%- if page.sections %}
+    <ul>
+      {%- for section in page.sections %}
+      <li><a id="{{ section[0] }}" href="{{ section[1] | relative_url }}">{{ section[1] }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <script src="{{ "/assets/redirect.js" | relative_url | cache_bust }}"></script>
+  </body>
+
+</html>

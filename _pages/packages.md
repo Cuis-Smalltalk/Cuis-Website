@@ -10,8 +10,14 @@ description: "Libraries and tools for Cuis, built by the community."
 <div class="note" markdown="1">
 <svg class="icon"><use href="{{ "/assets/icons.svg#info" | relative_url | cache_bust }}"></use></svg>
 
-To learn more about how to register your package here, see [Registering a package]({{ "/documentation/how-to-guides/additional-packages#registering-a-package" | relative_url }}).
+To learn more about how to register your package here, see [Register your package]({{ "/documentation/how-to-guides/register-your-package" | relative_url }}). To load one, see [Use a package]({{ "/documentation/how-to-guides/use-a-package" | relative_url }}).
 </div>
+
+**Official packages.** The [main Cuis GitHub repository](https://github.com/Cuis-Smalltalk/Cuis-Smalltalk-Dev) includes a `Packages` folder with basic libraries and system extensions that are used by many other packages and applications, and that are maintained and kept up to date in sync with the base Cuis image. They are not in this list.
+
+The [Cuis Smalltalk GitHub organization](https://github.com/Cuis-Smalltalk) hosts additional repositories with community developed code. Repos in the Cuis Smalltalk organization are meant for wide use. Explore them!
+
+**Other packages.** Packages outside the Cuis Smalltalk organization live in the repos of their authors.
 
 <div id="package-list">
   <div class="package-filters">
